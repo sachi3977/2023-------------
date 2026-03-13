@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Notion写真UP" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <title>Notion 写真アップロード</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ヘッダー -->
+    <header class="header">
+      <div class="header-inner">
+        <span class="logo">📷 Notion写真UP</span>
+        <button class="btn-settings" id="btnSettings" title="設定">⚙️</button>
+      </div>
+    </header>
+
+    <!-- 設定パネル -->
+    <div class="overlay hidden" id="settingsOverlay">
+      <div class="sheet">
+        <div class="sheet-header">
+          <h2>Notion 設定</h2>
+          <button class="btn-close" id="btnCloseSettings">✕</button>
+        </div>
+        <div class="sheet-body">
+          <label class="form-label">
+            Notion インテグレーショントークン
+            <input
+              type="password"
+              id="notionToken"
+              class="form-input"
+              placeholder="secret_xxxxxxxxxxxxxxxxxxxx"
+              autocomplete="off"
+            />
+          </label>
+          <label class="form-label">
+            データベース ID
+            <input
+              type="text"
+              id="databaseId"
+              class="form-input"
+              placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              autocomplete="off"
+            />
+            <span class="hint">データベースURLの末尾32文字（ハイフンなし）</span>
+          </label>
+          <button class="btn btn-secondary full-width" id="btnVerify">接続テスト</button>
+          <div id="verifyResult" class="verify-result hidden"></div>
+          <button class="btn btn-primary full-width mt16" id="btnSaveSettings">保存する</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- メインコンテンツ -->
+    <main class="main">
+      <!-- 写真選択エリア -->
+      <div class="photo-area" id="photoArea">
+        <div class="photo-placeholder" id="photoPlaceholder">
+          <div class="placeholder-icon">📷</div>
+          <p class="placeholder-text">タップして写真を選択</p>
+          <p class="placeholder-sub">カメラまたはアルバムから選べます</p>
+        </div>
+        <img class="photo-preview hidden" id="photoPreview" alt="プレビュー" />
+        <div class="photo-actions hidden" id="photoActions">
+          <button class="btn-reselect" id="btnReselect">📷 撮り直す</button>
+        </div>
+      </div>
+
+      <!-- 隠しファイル入力 -->
+      <input type="file" id="fileInput" accept="image/*" capture="environment" class="hidden" />
+
+      <!-- カメラ/アルバム選択 -->
+      <div class="source-buttons" id="sourceButtons">
+        <button class="btn btn-outline" id="btnCamera">
+          <span class="btn-icon">📷</span> カメラで撮影
+        </button>
+        <button class="btn btn-outline" id="btnAlbum">
+          <span class="btn-icon">🖼️</span> アルバムから選択
+        </button>
+      </div>
+
+      <!-- メタデータ入力 -->
+      <div class="meta-form" id="metaForm">
+        <label class="form-label">
+          タイトル
+          <input
+            type="text"
+            id="photoTitle"
+            class="form-input"
+            placeholder="写真のタイトル（省略可）"
+          />
+        </label>
+        <label class="form-label">
+          メモ
+          <textarea
+            id="photoMemo"
+            class="form-input form-textarea"
+            placeholder="メモを入力（省略可）"
+            rows="3"
+          ></textarea>
+        </label>
+      </div>
+
+      <!-- アップロードボタン -->
+      <button class="btn btn-primary full-width upload-btn" id="btnUpload" disabled>
+        Notionにアップロード
+      </button>
+
+      <!-- 進捗表示 -->
+      <div class="progress-area hidden" id="progressArea">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-text" id="progressText">アップロード中...</p>
+      </div>
+
+      <!-- 結果表示 -->
+      <div class="result-area hidden" id="resultArea"></div>
+    </main>
+
+    <!-- 設定未設定のバナー -->
+    <div class="setup-banner hidden" id="setupBanner">
+      <p>⚠️ Notion設定が必要です</p>
+      <button class="btn btn-secondary" id="btnOpenSettings">設定を開く</button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

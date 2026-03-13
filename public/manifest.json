@@ -1,0 +1,27 @@
+{
+  "name": "Notion 写真アップロード",
+  "short_name": "Notion写真UP",
+  "description": "AndroidやiPhoneで撮影した写真をNotionデータベースにアップロード",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0f0f",
+  "theme_color": "#000000",
+  "orientation": "portrait",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["photo", "productivity"],
+  "screenshots": []
+}
